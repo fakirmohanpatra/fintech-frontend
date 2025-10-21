@@ -1,0 +1,70 @@
+<div class="transaction-table-card">
+  <h2>Transactions</h2>
+  <input type="text" [(ngModel)]="filter" placeholder="Filter by user, product, or status" class="filter-input" />
+  <table>
+    <thead>
+      <tr>
+        <th (click)="sort('userId')">User ID</th>
+        <th (click)="sort('productId')">Product ID</th>
+        <th (click)="sort('amount')">Amount</th>
+        <th (click)="sort('status')">Status</th>
+        <th (click)="sort('createdAt')">Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of filteredTransactions()">
+        <td *ngIf="editingTransaction?.id !== t.id">{{t.userId}}</td>
+        <td *ngIf="editingTransaction?.id === t.id"><input [(ngModel)]="editingTransaction!.userId" type="number" /></td>
+        <td *ngIf="editingTransaction?.id !== t.id">{{t.productId}}</td>
+        <td *ngIf="editingTransaction?.id === t.id"><input [(ngModel)]="editingTransaction!.productId" type="number" /></td>
+        <td *ngIf="editingTransaction?.id !== t.id">{{t.amount | currency}}</td>
+        <td *ngIf="editingTransaction?.id === t.id"><input [(ngModel)]="editingTransaction!.amount" type="number" /></td>
+        <td *ngIf="editingTransaction?.id !== t.id">{{t.status}}</td>
+        <td *ngIf="editingTransaction?.id === t.id">
+          <select [(ngModel)]="editingTransaction!.status">
+            <option [ngValue]="TransactionStatus.Pending">Pending</option>
+            <option [ngValue]="TransactionStatus.Success">Success</option>
+            <option [ngValue]="TransactionStatus.Failed">Failed</option>
+          </select>
+        </td>
+        <td *ngIf="editingTransaction?.id !== t.id">{{t.createdAt | date:'short'}}</td>
+        <td *ngIf="editingTransaction?.id === t.id"><input [(ngModel)]="editingTransaction!.createdAt" /></td>
+        <td>
+          <ng-container *ngIf="editingTransaction?.id !== t.id">
+            <button (click)="edit(t)">Edit</button>
+            <button (click)="delete(t.id)">Delete</button>
+          </ng-container>
+          <ng-container *ngIf="editingTransaction?.id === t.id">
+            <button (click)="saveEdit()">Update</button>
+            <button (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <button (click)="showAddForm = !showAddForm">Add Transaction</button>
+  <div *ngIf="showAddForm" class="add-form">
+    <h3>Add Transaction</h3>
+    <form (ngSubmit)="addTransaction()">
+      <select [(ngModel)]="newTransaction.userId" name="userId" required>
+        <option value="" disabled selected>Select User</option>
+        <option *ngFor="let u of users" [value]="u.id">{{u.name}} (ID: {{u.id}})</option>
+      </select>
+      <select [(ngModel)]="newTransaction.productId" name="productId" required>
+        <option value="" disabled selected>Select Product</option>
+        <option *ngFor="let p of products" [value]="p.id">{{p.name}} (ID: {{p.id}})</option>
+      </select>
+      <input [(ngModel)]="newTransaction.amount" name="amount" type="number" placeholder="Amount" required />
+      <select [(ngModel)]="newTransaction.status">
+        <option [ngValue]="TransactionStatus.Pending">Pending</option>
+        <option [ngValue]="TransactionStatus.Success">Success</option>
+        <option [ngValue]="TransactionStatus.Failed">Failed</option>
+      </select>
+
+      <input [(ngModel)]="newTransaction.createdAt" name="createdAt" placeholder="Created At" required />
+      <button type="submit">Save</button>
+      <button type="button" (click)="showAddForm = false">Cancel</button>
+    </form>
+  </div>
+</div>

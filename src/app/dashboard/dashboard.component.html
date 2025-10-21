@@ -1,0 +1,30 @@
+<div class="dashboard-header">
+	<div class="dashboard-title">
+		<span class="dashboard-icon">📊</span>
+		<h1>FinTech Dashboard</h1>
+	</div>
+	<button class="logout-btn" (click)="logout()">
+		<span class="icon">🚪</span> Logout
+	</button>
+</div>
+<nav class="dashboard-nav">
+	<button *ngIf="isAdminUser()" routerLink="/dashboard/users">
+		<span class="icon">👥</span> Users
+	</button>
+	<button routerLink="/dashboard/products">
+		<span class="icon">📦</span> Products
+	</button>
+	<button routerLink="/dashboard/transactions">
+		<span class="icon">💸</span> Transactions
+	</button>
+	<button routerLink="/dashboard/transactions-chart">
+		<span class="icon">📈</span> Analytics
+	</button>
+	<button *ngIf="isAdminUser()" routerLink="/dashboard/admin">
+		<span class="icon">🛡️</span> Admin Panel
+	</button>
+	<button class="theme-toggle-btn" (click)="toggleTheme()">
+		<span class="icon">🌓</span> Switch to {{ isDarkTheme ? 'Light' : 'Dark' }} Theme
+	</button>
+</nav>
+<router-outlet></router-outlet>

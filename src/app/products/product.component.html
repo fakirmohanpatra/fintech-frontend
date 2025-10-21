@@ -1,0 +1,45 @@
+<div class="product-table-card">
+	<h2>Products</h2>
+	<input type="text" [(ngModel)]="filter" placeholder="Filter by name or description" class="filter-input" />
+	<table class="product-table">
+			<thead>
+				<tr>
+					<th>Image</th>
+					<th (click)="sort('name')">Name</th>
+					<th (click)="sort('price')">Price</th>
+					<th>Description</th>
+					<th>Created At</th>
+					<th>Actions</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let p of filteredProducts()">
+					<td>
+						<div class="product-avatar">
+							<img *ngIf="p.imageUrl" [src]="p.imageUrl" alt="Product" />
+							<div *ngIf="!p.imageUrl" class="product-avatar-placeholder">🖼️</div>
+						</div>
+					</td>
+					<td>{{p.name}}</td>
+					<td>{{p.price | currency}}</td>
+					<td>{{p.description}}</td>
+					<td>{{p.createdAt | date:'short'}}</td>
+					<td>
+						<button (click)="edit(p)">Edit</button>
+						<button (click)="delete(p.id)">Delete</button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	<button (click)="showAddForm = !showAddForm">Add Product</button>
+	<div *ngIf="showAddForm" class="add-form">
+		<h3>Add Product</h3>
+		<form (ngSubmit)="addProduct()">
+			<input [(ngModel)]="newProduct.name" name="name" placeholder="Name" required />
+			<input [(ngModel)]="newProduct.price" name="price" type="number" placeholder="Price" required />
+			<input [(ngModel)]="newProduct.description" name="description" placeholder="Description" />
+			<button type="submit">Save</button>
+			<button type="button" (click)="showAddForm = false">Cancel</button>
+		</form>
+	</div>
+</div>

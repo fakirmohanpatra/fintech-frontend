@@ -1,0 +1,49 @@
+<div class="user-table-card">
+  <h2>Users</h2>
+  <input type="text" [(ngModel)]="filter" placeholder="Filter by name or email" class="filter-input" />
+  <table class="user-table">
+    <thead>
+      <tr>
+        <th>Profile</th>
+        <th (click)="sort('name')">Name</th>
+        <th (click)="sort('email')">Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of filteredUsers()">
+        <td>
+          <div class="avatar">
+            <img *ngIf="u.profileUrl" [src]="u.profileUrl" alt="Profile" />
+            <div *ngIf="!u.profileUrl" class="avatar-placeholder">👤</div>
+          </div>
+        </td>
+        <td *ngIf="editUser?.id !== u.id">{{u.name}}</td>
+        <td *ngIf="editUser?.id === u.id"><input [(ngModel)]="editUser!.name" placeholder="Name" /></td>
+        <td *ngIf="editUser?.id !== u.id">{{u.email}}</td>
+        <td *ngIf="editUser?.id === u.id"><input [(ngModel)]="editUser!.email" placeholder="Email" /></td>
+        <td>
+          <ng-container *ngIf="editUser?.id !== u.id">
+            <button (click)="startEdit(u)">Edit</button>
+            <button (click)="delete(u.id)">Delete</button>
+          </ng-container>
+          <ng-container *ngIf="editUser?.id === u.id">
+            <button (click)="saveEdit()">Update</button>
+            <button (click)="cancelEdit()">Cancel</button>
+          </ng-container>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <button (click)="showAddForm = !showAddForm">Add User</button>
+  <div *ngIf="showAddForm" class="add-form">
+    <h3>Add User</h3>
+    <form (ngSubmit)="add()">
+      <input [(ngModel)]="name" name="name" placeholder="Name" required />
+      <input [(ngModel)]="email" name="email" placeholder="Email" required />
+      <input [(ngModel)]="password" name="password" type="password" placeholder="Password" required />
+      <button type="submit">Save</button>
+      <button type="button" (click)="showAddForm = false">Cancel</button>
+    </form>
+  </div>
+</div>

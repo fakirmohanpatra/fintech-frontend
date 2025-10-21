@@ -1,0 +1,26 @@
+<div class="analytics-summary">
+  <div class="summary-card">
+    <h3>Total Users</h3>
+    <div class="summary-value">{{ totalUsers }}</div>
+  </div>
+  <div class="summary-card">
+    <h3>Total Revenue</h3>
+    <div class="summary-value">{{ totalRevenue | currency }}</div>
+  </div>
+</div>
+<div class="charts-stack">
+  <div class="chart-card">
+    <h4>Daily Line Chart</h4>
+    <canvas #transactionsCanvas></canvas>
+  </div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h4>Monthly Bar Chart</h4>
+      <canvas #barCanvas></canvas>
+    </div>
+    <div class="chart-card" style="height: 600px;">
+      <h4>Monthly Transaction Pie Chart</h4>
+      <canvas #pieCanvas></canvas>
+    </div>
+  </div>
+</div>
